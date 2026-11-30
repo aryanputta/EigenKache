@@ -2,8 +2,6 @@
 
 `EigenKache` is a KV-cache compression project for long-context transformer inference.
 
-**Recruiter scan:** AI infrastructure intern, ML systems intern, GPU/CUDA systems intern, Member of Technical Staff intern target. This repo shows LLM inference optimization, KV-cache memory pressure, CUDA-oriented systems design, benchmark engineering, and a concrete systems question: how do you preserve useful long-range context when decode-time memory is the bottleneck?
-
 **Proof in one line:** EigenKache keeps attention sinks and the hot decode tail exact, compresses the cold middle into attention-conditioned landmarks, and measures the memory/quality/runtime tradeoff against eviction-style baselines.
 
 
@@ -50,7 +48,7 @@ For each head or trace slice:
 4. Partition the middle into equal-attention-mass segments
 5. Replace each segment with one weighted landmark key/value pair
 
-The important hardware constraint is that this summary must stay structured. The Bo Yuan compression papers in your Brain reinforce that unstructured sparsity often hurts real performance because access becomes irregular. So EigenKache prefers:
+The important hardware constraint is that this summary must stay structured. Prior structured-compression work (Bo Yuan et al.) shows that unstructured sparsity often hurts real performance because access becomes irregular. So EigenKache prefers:
 
 - landmark blocks over random pruning
 - regular segment layouts over arbitrary token dropping
